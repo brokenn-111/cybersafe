@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="images/cybersafe.png">
+    <title>CyberSafe | Accueil</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- CSS personnalisé -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+          <a class="navbar-brand" href="#accueil"> CyberSafe </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu"
+            aria-controls="menu"
+            aria-expanded="false"
+            aria-label="Ouvrir le menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="#accueil">Accueil</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="#password">Mots de passe</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="#quiz">Quiz</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#phishing">Phishing Detector</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#conseils">Conseils</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="accueil">
+        <div class="container text-center">
+          <h1>Bienvenue sur CyberSafe</h1>
+
+          <p>Protégez vos données et naviguez en toute sécurité.</p>
+
+          <a href="#password" class="btn btn-primary">Commencer</a>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="container">
+          <h2 class="text-center mb-5">Nos fonctionnalités</h2>
+
+          <div class="row g-4">
+            <!-- Carte 1 -->
+            <div class="col-md-3">
+              <div class="card feature-card">
+                <div class="card-body">
+                  <h3>Sécurité des mots de passe</h3>
+
+                  <p>
+                    Vérifiez la sécurité de vos mots de passe et apprenez à les
+                    protéger.
+                  </p>
+
+                  <a href="#password" class="btn btn-primary"> Découvrir </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Carte 2 -->
+            <div class="col-md-3">
+              <div class="card feature-card">
+                <div class="card-body">
+                  <h3>Quiz cybersécurité</h3>
+
+                  <p>Testez vos connaissances avec notre quiz interactif.</p>
+
+                  <a href="#quiz" class="btn btn-primary"> Commencer </a>
+                </div>
+              </div>
+            </div>
+            <!-- Carte 3 -->
+            <div class="col-md-3">
+              <div class="card feature-card">
+                <div class="card-body">
+                  <h3>Phishing Link Detector</h3>
+
+                  <p>
+                    Analysez les liens et repérez les signes possibles de
+                    phishing.
+                  </p>
+
+                  <a href="#phishing" class="btn btn-primary"> Découvrir </a>
+                </div>
+              </div>
+            </div>
+            <!-- Carte 4 -->
+            <div class="col-md-3">
+              <div class="card feature-card">
+                <div class="card-body">
+                  <h3>Conseils de sécurité</h3>
+
+                  <p>
+                    Découvrez les meilleures pratiques pour protéger vos
+                    données.
+                  </p>
+
+                  <a href="#conseils" class="btn btn-primary"> Découvrir </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="password-section" id="password">
+        <div class="container">
+          <h2 class="text-center mb-4">Vérificateur de mot de passe</h2>
+
+          <p class="text-center">Vérifiez la sécurité de votre mot de passe.</p>
+
+          <div class="password-box">
+            <form id="passwordForm">
+              <label for="passwordInput"> Entrez votre mot de passe : </label>
+
+              <input
+                type="password"
+                id="passwordInput"
+                class="form-control mt-2"
+                placeholder="Votre mot de passe..."
+                required
+              />
+              <button
+                type="button"
+                class="btn btn-outline-info mt-2"
+                onclick="afficherMotDePasse()"
+              >
+                Afficher / Masquer
+              </button>
+              <button
+                type="button"
+                class="btn btn-primary mt-3"
+                onclick="verifierPassword()"
+              >
+                Vérifier
+              </button>
+            </form>
+
+            <h4 id="result" class="mt-4"></h4>
+          </div>
+        </div>
+      </section>
+
+      <section class="quiz-section" id="quiz">
+        <div class="container">
+          <h2 class="text-center mb-4">Quiz cybersécurité</h2>
+
+          <p class="text-center mb-4">
+            Testez vos connaissances en cybersécurité !
+          </p>
+
+          <div class="quiz-box">
+            <h4 id="question">Question 1</h4>
+
+            <div id="choices" class="mt-4">
+              <!-- Les réponses seront affichées ici -->
+            </div>
+
+            <p id="feedback" class="mt-4"></p>
+
+            <button
+              type="button"
+              id="nextButton"
+              class="btn btn-primary mt-3"
+              onclick="questionSuivante()"
+              style="display: none"
+            >
+              Question suivante
+            </button>
+            <button
+              type="button"
+              id="restartButton"
+              class="btn btn-success mt-3"
+              onclick="recommencerQuiz()"
+              style="display: none"
+            >
+              Recommencer
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Phishing Detector -->
+      <section class="phishing-section" id="phishing">
+        <div class="container text-center">
+          <h2>Phishing Link Detector</h2>
+
+          <p>
+            Analysez un lien pour détecter les signes possibles de phishing.
+          </p>
+
+          <div class="phishing-box">
+            <label for="linkInput" class="form-label">
+              Entrez votre lien :
+            </label>
+
+            <input
+              type="text"
+              id="linkInput"
+              class="form-control"
+              placeholder="https://example.com"
+            />
+
+            <button
+              type="button"
+              class="btn btn-primary mt-3"
+              onclick="analyserLien()"
+            >
+              Analyser
+            </button>
+
+            <h4 id="phishingResult" class="mt-4"></h4>
+            <div class="progress mt-3">
+              <div
+                id="scoreBar"
+                class="progress-bar"
+                role="progressbar"
+                style="width: 0%"
+              ></div>
+            </div>
+            <p id="phishingDetails"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tips-section" id="conseils">
+        <div class="container">
+          <h2 class="text-center mb-4">Conseils de sécurité</h2>
+
+          <p class="text-center mb-5">
+            Adoptez les bonnes habitudes pour protéger vos données.
+          </p>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="card tip-card">
+                <div class="card-body">
+                  <h5>Protégez vos comptes</h5>
+                  <p>Utilisez des mots de passe différents pour vos comptes.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="card tip-card">
+                <div class="card-body">
+                  <h5>Méfiez-vous des liens</h5>
+                  <p>
+                    Évitez de cliquer sur les liens provenant de sources
+                    inconnues.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="card tip-card">
+                <div class="card-body">
+                  <h5>Faites les mises à jour</h5>
+                  <p>Gardez vos applications et votre système à jour.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="card tip-card">
+                <div class="card-body">
+                  <h5>Protégez vos données</h5>
+                  <p>
+                    Ne partagez jamais vos informations personnelles avec des
+                    inconnus.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container text-center">
+        <h3>Cyber<span>Safe</span></h3>
+
+        <p>
+          Protégez votre vie numérique grâce aux bonnes pratiques de
+          cybersécurité.
+        </p>
+
+        <div class="footer-links">
+          <a href="#accueil">Accueil</a>
+          <a href="#password">Mots de passe</a>
+          <a href="#quiz">Quiz</a>
+          <a href="#phishing">Phishing Detector</a>
+          <a href="#conseils">Conseils</a>
+        </div>
+
+        <hr />
+
+        <p class="copyright">© 2026 CyberSafe - Tous droits réservés.</p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript personnalisé -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
